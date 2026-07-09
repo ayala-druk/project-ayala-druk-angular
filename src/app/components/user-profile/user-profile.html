@@ -1,0 +1,33 @@
+<p>user-profile works!</p>
+
+<div class="profile-container" *ngIf="user">
+  <button class="btn-back" (click)="goBack()">→ חזרה לרשימת משתמשים</button>
+
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar">{{ user.name.charAt(0) }}</div>
+      <h1>{{ user.name }}</h1>
+      <p class="email">{{ user.email }}</p>
+    </div>
+
+    <div class="status-section">
+
+
+  <div class="status-badge" [ngClass]="isEligible ? 'eligible' : 'not-eligible'">
+        {{ isEligible ? '✅ כשיר לקורס' : '❌ לא כשיר לקורס' }}
+      </div>
+      <p class="progress-text">
+        קרא {{ progress.read }} מתוך {{ progress.total }} מאמרים
+      </p>
+    </div>
+
+    <button class="btn-articles" (click)="goToArticles()">
+      צפייה ברשימת מאמרים
+    </button>
+  </div>
+</div>
+
+<div class="profile-container" *ngIf="!user">
+  <p class="not-found">משתמש לא נמצא</p>
+  <button class="btn-back" (click)="goBack()">→ חזרה לרשימת משתמשים</button>
+</div>

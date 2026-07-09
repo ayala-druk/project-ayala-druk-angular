@@ -1,0 +1,142 @@
+.articles-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #3498db;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.btn-back:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.completion-banner {
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.completion-banner.complete {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.completion-banner.incomplete {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.article-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.article-card.read {
+  border-color: #2ecc71;
+  background-color: #f0fdf4;
+}
+
+.article-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.article-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.article-info h3 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.status-icon {
+  margin-left: 5px;
+}
+
+.article-content {
+  margin: 0 0 8px 0;
+  color: #7f8c8d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.status-text {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.read-text {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.unread-text {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.btn-toggle {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.btn-mark {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.btn-mark:hover {
+  background-color: #27ae60;
+}
+
+.btn-unmark {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-unmark:hover {
+  background-color: #c0392b;
+}
+
+.not-found {
+  text-align: center;
+  color: #e74c3c;
+  font-size: 18px;
+}

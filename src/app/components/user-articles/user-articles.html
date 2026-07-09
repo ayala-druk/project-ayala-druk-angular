@@ -1,0 +1,42 @@
+<p>user-articles works!</p>
+
+<div class="articles-container" *ngIf="user">
+  <button class="btn-back" (click)="goBack()">→ חזרה לפרופיל</button>
+
+  <h1>מאמרים של {{ user.name }}</h1>
+
+ <div class="completion-banner" [ngClass]="isEligible ? 'complete' : 'incomplete'">
+    <span *ngIf="isEligible">🎉 כל המאמרים נקראו! המשתמש כשיר לקורס.</span>
+    <span *ngIf="!isEligible">📖 נקראו {{ progress.read }} מתוך {{ progress.total }} מאמרים</span>
+  </div>
+
+  <div class="articles-list">
+    <div
+      class="article-card"
+      *ngFor="let article of articles"
+      [ngClass]="{ 'read': article.isRead }"
+    >
+      <div class="article-info">
+        <h3>
+          <span class="status-icon">{{ article.isRead ? '✅' : '📄' }}</span>
+          {{ article.title }}
+        </h3>
+        <p class="article-content">{{ article.content }}</p>
+    <span class="status-text" [ngClass]="article.isRead ? 'read-text' : 'unread-text'">
+          {{ article.isRead ? 'נקרא' : 'לא נקרא' }}
+        </span>
+      </div>
+      <button
+        class="btn-toggle"
+        [ngClass]="article.isRead ? 'btn-unmark' : 'btn-mark'"
+        (click)="toggleRead(article.id)"
+      >
+        {{ article.isRead ? 'בטל סימון' : 'סמן כנקרא' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="articles-container" *ngIf="!user">
+  <p class="not-found">משתמש לא נמצא</p>
+</div>
